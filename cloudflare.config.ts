@@ -2,7 +2,7 @@ import { bindings, defineConfig, exports, triggers } from "cf/config";
 
 export default defineConfig({
 	worker: {
-		name: "my-emdash-site",
+		name: "megalive-111",
 		compatibilityDate: "2026-02-24",
 		compatibilityFlags: ["nodejs_compat"],
 		entrypoint: "./src/worker.ts",
@@ -18,13 +18,17 @@ export default defineConfig({
 		],
 		env: {
 			DB: bindings.d1({
-				name: "my-emdash-site",
+				name: "megalive-111",
 			}),
 			MEDIA: bindings.r2({
-				name: "my-emdash-media",
+				name: "megalive-111-media",
+			}),
+			// Astro sessions. Pinned by ID because a failed deploy already created this namespace.
+			SESSION: bindings.kv({
+				id: "c23e99c6897c4171935e43cf199a6bff",
 			}),
 			EMDASH_ROOMS: bindings.durableObject({
-				worker: "my-emdash-site",
+				worker: "megalive-111",
 				exportName: "EmDashRoom",
 			}),
 			// Sandboxed plugins require Worker Loader, available on Workers paid plans. Uncomment to enable:
