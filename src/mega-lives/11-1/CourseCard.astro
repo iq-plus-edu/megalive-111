@@ -1,0 +1,93 @@
+---
+import type { Course } from "../../megalive/view";
+
+interface Props {
+	course: Course;
+	index: number;
+}
+const { course, index } = Astro.props;
+const { seats, cta } = course;
+// Khóa chưa điền "học được gì" thì hiện "Dành cho", như thẻ của Mega Live 12.12.
+const list = course.outcomes.length
+	? { title: "Bạn sẽ học được gì:", rows: course.outcomes }
+	: { title: "Dành cho:", rows: course.targets };
+---
+
+<article class="course-card z-1 relative flex-col isolate pt-14.5 m-0 flex" data-course={index}>
+	<div class="envelope-back absolute z-0 inset-x-0 top-[91px] bottom-37.5 rounded-[0]"></div>
+	<svg class="envelope-flap absolute z-0 left-0 top-0 w-full h-23.5 overflow-visible" viewBox="0 0 320 94" preserveAspectRatio="none" aria-hidden="true">
+		<path d="M2 92V80C2 52 26 38 60 41C72 42 80 39 87 31C101 12 128 3 160 3S219 12 233 31C240 39 248 42 260 41C294 38 318 52 318 80V92Z" fill="url(#np4)" stroke="#fff3b8" stroke-width="2.5" stroke-linejoin="round" vector-effect="non-scaling-stroke"></path>
+		<path d="M11 92V81C11 60 31 49 60 51C76 52 87 47 94 38C107 21 131 13 160 13S213 21 226 38C233 47 244 52 260 51C289 49 309 60 309 81V92" fill="none" stroke="#c26f00" stroke-opacity=".45" stroke-width="1.5" vector-effect="non-scaling-stroke"></path>
+		<path d="M2 92H318" stroke="#b96400" stroke-opacity=".55" stroke-width="2" vector-effect="non-scaling-stroke"></path>
+	</svg>
+	<svg class="envelope-seal absolute z-1 left-1/2 overflow-visible -top-4.5 w-10.5 h-10.5 ml-[-21px] md:-top-5 md:w-11.5 md:h-11.5 md:ml-[-23px]" viewBox="0 0 100 100" aria-hidden="true">
+		<use href="#iq-symbol"></use>
+	</svg>
+	<div class="ticket relative z-1 text-center flex flex-col bg-transparent rounded-[0] p-0 flex-none mt-0 -mb-10 mx-4 md:mx-5.5 lg:mx-3.5 xl:mx-5.5">
+		<div class="ticket-top relative pt-0 px-0 overflow-hidden pb-2.5">
+			<div class="ticket-time relative flex items-center justify-center text-gold-light h-9.5 mt-[7px] mb-0 mx-[7px] rounded-[8px] gap-2">
+				<svg class="text-white w-[19px] h-[19px]" width="17" height="17" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+					<circle cx="9" cy="9" r="7.5"></circle>
+					<path d="M9 5v4l2.5 2"></path>
+				</svg>
+				<b class="font-black italic leading-[1] tracking-[-.045em] whitespace-nowrap text-gold-light text-[24px]">{course.time}</b>
+			</div>
+			<div class="ticket-photo bg-none bg-gold relative overflow-hidden mt-[7px] mb-0 mx-[7px] rounded-[8px]">
+				{course.image && <img class="ticket-photo-img h-full block w-full object-cover" src={course.image} alt={`Ảnh khóa học ${course.name}`} loading="lazy">}
+			</div>
+		</div>
+		<div class="ticket-bottom relative grow shrink basis-[0%] mt-[-1px] pt-2.5 pb-18.5 pl-3.5 pr-18.5 md:pr-23.5 lg:pt-[9px] lg:pb-[75px] lg:pl-2.5 lg:pr-[85px] xl:pt-2.5 xl:pb-18.5 xl:pl-3.5 xl:pr-23.5">
+			<div class="flex items-center justify-start m-0 h-9.5 min-h-0 gap-[7px] md:gap-2 lg:gap-1.5 xl:gap-2">
+				{course.avatar
+					? <img class="ticket-host-avatar rounded-[50%] object-cover flex-none w-7.5 h-7.5 lg:w-6.5 lg:h-6.5 xl:w-7.5 xl:h-7.5" src={course.avatar} alt="" loading="lazy">
+					: <span class="ticket-host-avatar grid place-items-center bg-navy text-white font-bold text-[13px] rounded-[50%] flex-none w-7.5 h-7.5 lg:w-6.5 lg:h-6.5 xl:w-7.5 xl:h-7.5" aria-hidden="true">{course.initial}</span>}
+				<p class="ticket-host-name m-0 font-bold text-brown-mid text-left leading-[1.22] text-[12.4px] md:text-[13px] lg:text-[12px] xl:text-[13px]">{course.host}</p>
+			</div>
+		</div>
+	</div>
+	<div class="envelope-pocket relative overflow-visible z-2 m-0 bg-transparent rounded-[0] text-left grow shrink basis-[0%] items-stretch pt-5 pb-[27px] flex flex-col px-4 md:px-5.5 lg:pb-[23px] lg:px-4.5 xl:pb-[27px] xl:px-5.5">
+		<svg class="envelope-lip absolute left-0 w-full overflow-visible pointer-events-none h-9.5" viewBox="0 0 314 60" preserveAspectRatio="none" aria-hidden="true">
+			<path d="M0 0Q157 108 314 0V61H0Z" fill="#ffd45a"></path>
+			<path d="M0 1.500Q157 109.500 314 1.500" fill="none" stroke="#fff3b8" stroke-width="3" vector-effect="non-scaling-stroke"></path>
+		</svg>
+		<div class="envelope-pocket-bg absolute inset-0"></div>
+		<div class="sponsor-badge flex flex-col items-center justify-center text-navy flex-none self-center absolute z-3 m-0 w-[87px] h-[87px] right-0.5 top-[-87px] md:w-25.5 md:h-25.5 md:right-4 md:top-[-97px] lg:w-23 lg:h-23 lg:right-[5px] lg:-top-22.5 xl:w-25.5 xl:h-25.5 xl:right-4 xl:top-[-97px]">
+			<svg class="sponsor-badge-shape absolute inset-0 w-full h-full" viewBox="0 0 200 200" aria-hidden="true">
+				<path class="badge-ring" d="M188.0 100.0L195.2 112.5L185.0 122.8L188.7 136.7L176.2 144.0L176.2 158.4L162.2 162.2L158.4 176.2L144.0 176.2L136.7 188.7L122.8 185.0L112.5 195.2L100.0 188.0L87.5 195.2L77.2 185.0L63.3 188.7L56.0 176.2L41.6 176.2L37.8 162.2L23.8 158.4L23.8 144.0L11.3 136.7L15.0 122.8L4.8 112.5L12.0 100.0L4.8 87.5L15.0 77.2L11.3 63.3L23.8 56.0L23.8 41.6L37.8 37.8L41.6 23.8L56.0 23.8L63.3 11.3L77.2 15.0L87.5 4.8L100.0 12.0L112.5 4.8L122.8 15.0L136.7 11.3L144.0 23.8L158.4 23.8L162.2 37.8L176.2 41.6L176.2 56.0L188.7 63.3L185.0 77.2L195.2 87.5Z" fill="url(#gd)" stroke="#fff6c9" stroke-width="4" stroke-linejoin="round"></path>
+				<circle cx="100" cy="100" r="77" fill="none" stroke="#b86a00" stroke-opacity=".55" stroke-width="2"></circle>
+			</svg>
+			<p class="relative font-extrabold leading-[1.15] whitespace-nowrap mt-[3px] mb-0 mx-0 text-center text-[9.6px] md:text-[11px] lg:text-[10px] xl:text-[11px]">IQ+ tài trợ</p>
+			<b class="sponsor-badge-value relative font-black italic leading-[1] tracking-[-.07em] pr-[.06em] text-blue text-[27.5px] md:text-[32px] lg:text-[29px] xl:text-[32px]">100%</b>
+		</div>
+		<h3 class="relative font-extrabold items-center justify-center block m-0 text-left text-balance leading-[1.42] text-navy min-h-0 text-[16.5px] md:text-[17px]">{course.name}</h3>
+		{list.rows.length > 0 && <div class="relative pb-0 px-0 text-left flex-none pt-2 mt-0 md:mt-auto">
+			<h4 class="m-0 text-[14.5px] font-extrabold leading-[1.35] text-navy italic">{list.title}</h4>
+			<ul class="course-learn-list mt-[7px] mb-0 mx-0 p-0 flex flex-col gap-1.5">
+				{list.rows.slice(0, 3).map((row) => (
+				<li class="course-learn-item grid items-start leading-[1.45] text-brown-dark grid-cols-[14px_minmax(0px,1fr)] gap-[7px] text-[13px] md:grid-cols-[16px_minmax(0px,1fr)] md:gap-2 md:text-[14px]">
+					<svg class="mt-0.5 text-blue w-3.5 h-3.5 md:w-auto md:h-auto" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+						<path d="m5 12.5 4.5 4.5L19 7"></path>
+					</svg>
+					<span class="line-clamp-2">{row}</span>
+				</li>
+				))}
+			</ul>
+			<button class="course-more bg-transparent leading-[1.5] font-bold whitespace-nowrap cursor-pointer text-navy relative mt-[9px] mb-0 p-0 text-[14px] block ml-auto mr-0" type="button" data-open-detail>Xem thêm</button>
+		</div>}
+		{seats && <div class="relative pt-2.5 mt-0 md:mt-auto">
+			<p class="course-slots-text m-0 items-baseline justify-between leading-[1.3] whitespace-nowrap gap-1.5 tracking-[-.01em] text-brown-dark text-[12px] block md:text-[12.5px]">
+				<b class="font-extrabold tracking-[-.02em] text-navy text-[13px] md:text-[13.5px]">{seats.label}</b>
+			</p>
+			<progress class="slot-progress block w-full rounded-[5px] overflow-hidden bg-none bg-cream h-2 mt-2.5" max={seats.limit} value={seats.taken} aria-label="Số suất đã đăng ký"></progress>
+		</div>}
+		<div class:list={["course-footer self-stretch text-left flex justify-between mb-0 mx-0 p-0 relative gap-[5px] items-end lg:items-stretch xl:items-end", seats ? "mt-5" : "mt-auto pt-5"]}>
+			<div class="course-price lg:w-full lg:flex xl:w-auto xl:block">
+				<p class="m-0 flex items-center whitespace-nowrap gap-1.5">
+					{course.price && <s class="course-price-old font-medium leading-[1.2] text-brown opacity-85 text-[13.5px] inline-block mb-[3px]" aria-label="Giá gốc">{course.price}</s>}
+				</p>
+				<b class="course-price-now font-black italic leading-[1] tracking-[-.06em] text-blue text-[38px] mt-[1px] block -mb-1">0đ</b>
+			</div>
+			<a class:list={["course-button no-underline inline-flex items-center justify-center relative overflow-hidden cursor-pointer font-extrabold flex-none min-h-12 rounded-[24px] whitespace-nowrap text-[15px] py-0 px-[13px] md:text-[16px] lg:w-full xl:w-auto", { "is-booked": cta.plain }]} href={cta.href} data-claim={cta.claim ? "" : undefined} aria-label={`${cta.label}: ${course.name}`}>{cta.label}</a>
+		</div>
+	</div>
+</article>

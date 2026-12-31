@@ -1,0 +1,23 @@
+---
+/**
+ * Mega Live 11.01. Người xem vào qua iqplus.education/mega-live-11-1, do server/middleware
+ * của iq-plus-nuxt proxy tới đây. Danh sách khóa và mã voucher nằm ở mục "Mega Live" trong
+ * trang quản trị EmDash.
+ *
+ * Đợt mới, ví dụ 2.2 (bên iq-plus-nuxt không phải sửa gì):
+ *   1. giao diện: src/mega-lives/2-2/, tự chứa component, CSS, ảnh của nó;
+ *   2. trang: src/pages/mega-live-2-2.astro, như file này;
+ *   3. trong trang quản trị: một mục "Mega Live" có slug mega-live-2-2.
+ */
+import Page from "../mega-lives/11-1/Page.astro";
+import { loadMegaLive } from "../megalive/load";
+
+const live = await loadMegaLive(Astro, {
+	page: "mega-live-11-1",
+	start: "2027-01-11T10:00:00+07:00",
+	end: "2027-01-11T22:00:00+07:00",
+});
+if (!live) return new Response("Not found", { status: 404 });
+---
+
+<Page live={live} />

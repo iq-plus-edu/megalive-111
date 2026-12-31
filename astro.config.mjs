@@ -1,18 +1,22 @@
 import cloudflare from "@astrojs/cloudflare";
 import react from "@astrojs/react";
 import { d1, r2 } from "@emdash-cms/cloudflare";
+import tailwindcss from "@tailwindcss/vite";
 import { defineConfig, fontProviders } from "astro/config";
 import emdash from "emdash/astro";
 import { Features } from "lightningcss";
 
 export default defineConfig({
 	output: "server",
+	// Không dùng `_astro` mặc định: trên iqplus.education đường dẫn đó là của trang news.
+	build: { assets: "_megalive" },
 	adapter: cloudflare(),
 	image: {
 		layout: "constrained",
 		responsiveStyles: true,
 	},
 	vite: {
+		plugins: [tailwindcss()],
 		css: {
 			// Keep light-dark() native so the footer theme switcher works in
 			// production. For older browsers, Lightning CSS otherwise rewrites

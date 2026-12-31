@@ -1,0 +1,65 @@
+---
+import qrApp from "./assets/qr-app.png";
+import qrZalo from "./assets/qr-zalo.webp";
+import { iqLink, type Links } from "../../megalive/view";
+
+interface Props {
+	links: Links;
+}
+const { links } = Astro.props;
+const iq = (path: string) => iqLink(links, path);
+---
+
+<footer class="footer text-[15px] leading-[1.6] pb-10 px-0 relative bg-none bg-[#071a66] pt-0">
+	<div class="footer-wrap max-w-290 my-0 mx-auto relative pt-14">
+		<div class="grid grid-cols-[1fr] gap-8 md:grid-cols-[1fr_1fr] md:gap-11 lg:grid-cols-[1fr_1.35fr_.9fr_1.25fr]">
+			<div>
+				<h3 class="font-bold mt-0 mb-3.5 mx-0 text-[16px] text-gold">Chính sách</h3>
+				<div class="flex flex-col gap-2">
+					<a class="footer-link no-underline py-0.5 px-0" href={iq("/vi/support/rules")}>Quy chế hoạt động</a>
+					<a class="footer-link no-underline py-0.5 px-0" href={iq("/vi/support/howto")}>Hướng dẫn mua &amp; sử dụng khóa học trực tuyến</a>
+					<a class="footer-link no-underline py-0.5 px-0" href={iq("/vi/support/dispute")}>Cơ chế giải quyết tranh chấp, khiếu nại</a>
+					<a class="footer-link no-underline py-0.5 px-0" href={iq("/vi/support/refund")}>Chính sách đổi trả, hoàn tiền</a>
+					<a class="footer-link no-underline py-0.5 px-0" href={iq("/vi/support/privacy")}>Chính sách bảo mật thông tin</a>
+				</div>
+			</div>
+			<div>
+				<h3 class="font-bold mt-0 mb-3.5 mx-0 text-[16px] text-gold">Công ty Cổ phần IQUITY</h3>
+				<div class="flex flex-col gap-2">
+					<span class="text-pretty">Tầng 21, Vietcombank Tower, Số 5 Công Trường Mê Linh, Phường Sài Gòn, Thành phố Hồ Chí Minh, Việt Nam</span>
+					<span class="text-pretty">Người đại diện theo pháp luật: Bà Lê Huỳnh Phương Thục, Giám đốc</span>
+					<span class="text-pretty">Giấy chứng nhận đăng ký doanh nghiệp số 0319574182, đăng ký lần đầu ngày 29/05/2026, đăng ký thay đổi lần thứ 1 ngày 11/06/2026, Phòng Đăng ký kinh doanh, Sở Tài chính Thành phố Hồ Chí Minh</span>
+				</div>
+			</div>
+			<div>
+				<h3 class="font-bold mt-0 mb-3.5 mx-0 text-[16px] text-gold">Liên hệ</h3>
+				<div class="flex flex-col gap-2">
+					<a class="footer-link no-underline py-0.5 px-0" href="mailto:support@iqplus.education">support@iqplus.education</a>
+					<a class="footer-link no-underline py-0.5 px-0" href="tel:0377077770">0377077770</a>
+					<a class="footer-link no-underline py-0.5 px-0" href={iq("/vi/news")}>Tin tức</a>
+					<a class="footer-link no-underline py-0.5 px-0" href={iq("/vi/about")}>Về chúng tôi</a>
+				</div>
+			</div>
+			<div class="flex flex-col gap-6">
+				<div class="flex gap-4 items-center">
+					<img class="w-24 h-24 rounded-[10px] bg-none bg-white p-1.5 flex-none" src={qrApp.src} loading="lazy" alt="Mã QR tải ứng dụng IQ+">
+					<div>
+						<h3 class="font-bold mt-0 mx-0 text-[16px] text-gold mb-1.5">Tải ứng dụng</h3>
+						<div class="flex flex-col gap-1">
+							<a class="footer-link no-underline py-0.5 px-0" href="https://apps.apple.com/us/app/iq/id6796635806">App Store</a>
+							<a class="footer-link no-underline py-0.5 px-0" href="https://play.google.com/store/apps/details?id=education.iqplus">Google Play</a>
+						</div>
+					</div>
+				</div>
+				<div class="flex gap-4 items-center">
+					<img class="w-24 h-24 rounded-[10px] bg-none bg-white p-1.5 flex-none" src={qrZalo.src} loading="lazy" alt="Mã QR nhóm Zalo Cộng đồng IQ+">
+					<div>
+						<h3 class="font-bold mt-0 mx-0 text-[16px] text-gold mb-1.5">Cộng đồng IQ+</h3>
+						<a class="hero-brand-link no-underline" href="https://zalo.me/g/vlhgxl2n2a6ei9lc7vpq">Tham gia nhóm Zalo</a>
+					</div>
+				</div>
+			</div>
+		</div>
+		<div class="mt-10 text-[14px] text-gold">© 2026 IQ+. All rights reserved.</div>
+	</div>
+</footer>

@@ -65,6 +65,40 @@
 					"searchable": true
 				}
 			]
+		},
+		{
+			"slug": "mega_lives",
+			"label": "Mega Live",
+			"labelSingular": "Mega Live",
+			"description": "Mỗi đợt một mục, slug trùng đường dẫn (mega-live-11-1).",
+			"urlPattern": "/{slug}",
+			"supports": [
+				"drafts",
+				"revisions"
+			],
+			"fields": [
+				{
+					"slug": "title",
+					"label": "Tên",
+					"type": "string",
+					"required": true
+				},
+				{
+					"slug": "events_staging",
+					"label": "Id khóa học (staging), theo thứ tự hiện",
+					"type": "text"
+				},
+				{
+					"slug": "events_production",
+					"label": "Id khóa học (production), theo thứ tự hiện",
+					"type": "text"
+				},
+				{
+					"slug": "voucher_code",
+					"label": "Mã voucher 100%",
+					"type": "string"
+				}
+			]
 		}
 	],
 	"taxonomies": [
@@ -275,6 +309,19 @@
 		}
 	],
 	"content": {
+		"mega_lives": [
+			{
+				"id": "mega-live-11-1",
+				"slug": "mega-live-11-1",
+				"status": "published",
+				"data": {
+					"title": "Mega Live 11.01",
+					"events_staging": "336, 337, 338, 339, 340, 341, 342, 343, 177, 254, 317, 316",
+					"events_production": "",
+					"voucher_code": "IQPLUSMEGALIVE"
+				}
+			}
+		],
 		"pages": [
 			{
 				"id": "about",

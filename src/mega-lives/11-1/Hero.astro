@@ -1,0 +1,197 @@
+---
+import heroScene from "./assets/hero-scene.webp";
+import logo from "./assets/logo-iqplus.png";
+import mascot from "./assets/mascot-cat.webp";
+
+interface Props {
+	home: string;
+	voucher: string;
+	day: string;
+	dateLabel: string;
+	hours: string;
+}
+const { home, voucher, day, dateLabel, hours } = Astro.props;
+---
+
+<header class="hero relative h-auto flex flex-col bg-transparent overflow-hidden pt-2.5 pb-0 px-5 isolate md:pt-5 md:px-8 lg:absolute lg:block lg:flex-row lg:overflow-visible lg:pt-0 lg:px-0 lg:inset-0">
+	<svg class="hero-flower-1 absolute overflow-visible pointer-events-none h-auto -z-1 opacity-100" viewBox="0 0 370 370" aria-hidden="true">
+		<use href="#flower-outline" x="0" y="0" width="300" height="300" transform="rotate(12 150.0 150.0)"></use>
+		<use href="#flower-solid" x="170" y="150" width="190" height="190" transform="rotate(24 265.0 245.0)"></use>
+		<use href="#flower-solid" x="250" y="40" width="90" height="90"></use>
+	</svg>
+	<svg class="hero-flower-2 absolute overflow-visible pointer-events-none h-auto -z-1 opacity-100 top-23 -right-18.5 md:top-57.5 md:-right-32.5 lg:top-auto lg:right-auto" viewBox="0 0 370 370" aria-hidden="true">
+		<use href="#flower-solid" x="0" y="60" width="250" height="250" transform="rotate(8 125.0 185.0)"></use>
+		<use href="#flower-outline" x="150" y="150" width="220" height="220" transform="rotate(30 260.0 260.0)"></use>
+		<use href="#flower-solid" x="214" y="40" width="100" height="100" transform="rotate(20 264.0 90.0)"></use>
+	</svg>
+	<div class="hero-scene bottom-0 relative -mt-7.5 mr-0 -mb-11 md:-mt-26 md:-mr-8 md:-mb-17.5 lg:bottom-auto lg:absolute lg:mt-0 lg:mr-0 lg:mb-0">
+		<img class="absolute inset-0 w-full h-full block" src={heroScene.src} alt="Con đường ánh sáng dẫn lên đỉnh núi cắm cờ IQ+, Level up 2027">
+		<svg class="absolute inset-0 w-full h-full block" viewBox="-221 0 1372 768" fill="none" stroke-linecap="round" aria-hidden="true">
+			<defs>
+				<radialGradient id="sun-gradient">
+					<stop offset="0" stop-color="#ffffff"></stop>
+					<stop offset="1" stop-color="#ffffff" stop-opacity="0"></stop>
+				</radialGradient>
+				<filter id="spark-blur" x="-20%" y="-20%" width="140%" height="140%">
+					<feGaussianBlur stdDeviation="5"></feGaussianBlur>
+				</filter>
+			</defs>
+			<circle class="hero-sun" cx="940" cy="125" r="120" fill="url(#sun-gradient)"></circle>
+			<g filter="url(#spark-blur)">
+				<path class="hero-spark-1" pathLength="100" d="M150.0 725.0C159 720 173 703 199.0 695.0C225 687 260 685 299.0 681.0C338 677 380 674 424.0 670.0C468 666 508 664 549.0 659.0C590 654 624 649 659.0 642.5C694 636 722 630 749.0 622.5C776 615 798 607 814.0 597.5C830 588 838 578 839.0 567.5C840 557 832 545 819.0 535.0C806 525 783 518 764.0 511.0C745 504 725 501 709.0 496.0C693 491 679 486 671.5 480.0C664 474 663 469 668.0 462.5C673 456 682 450 699.0 444.0C716 438 740 433 764.0 430.0C788 427 812 428 839.0 426.0C866 424 892 425 919.0 420.0C946 415 974 407 994.0 397.5C1014 388 1030 377 1034.0 367.5C1038 358 1029 350 1014.0 342.5C999 335 974 330 949.0 324.0C924 318 895 314 874.0 309.0C853 304 839 301 830.0 296.5C821 292 821 290 823.0 286.0C825 282 830 277 841.5 271.5C853 266 871 262 889.0 257.0C907 252 927 249 944.0 243.5C961 238 972 232 984.0 226.0C996 220 1009 210 1014.0 206.5" stroke="#ffb74a" stroke-width="30"></path>
+				<path class="hero-spark-2" pathLength="100" d="M150.0 725.0C159 720 173 703 199.0 695.0C225 687 260 685 299.0 681.0C338 677 380 674 424.0 670.0C468 666 508 664 549.0 659.0C590 654 624 649 659.0 642.5C694 636 722 630 749.0 622.5C776 615 798 607 814.0 597.5C830 588 838 578 839.0 567.5C840 557 832 545 819.0 535.0C806 525 783 518 764.0 511.0C745 504 725 501 709.0 496.0C693 491 679 486 671.5 480.0C664 474 663 469 668.0 462.5C673 456 682 450 699.0 444.0C716 438 740 433 764.0 430.0C788 427 812 428 839.0 426.0C866 424 892 425 919.0 420.0C946 415 974 407 994.0 397.5C1014 388 1030 377 1034.0 367.5C1038 358 1029 350 1014.0 342.5C999 335 974 330 949.0 324.0C924 318 895 314 874.0 309.0C853 304 839 301 830.0 296.5C821 292 821 290 823.0 286.0C825 282 830 277 841.5 271.5C853 266 871 262 889.0 257.0C907 252 927 249 944.0 243.5C961 238 972 232 984.0 226.0C996 220 1009 210 1014.0 206.5" stroke="#fff" stroke-width="13"></path>
+				<path class="hero-spark-3" pathLength="100" d="M150.0 725.0C159 720 173 703 199.0 695.0C225 687 260 685 299.0 681.0C338 677 380 674 424.0 670.0C468 666 508 664 549.0 659.0C590 654 624 649 659.0 642.5C694 636 722 630 749.0 622.5C776 615 798 607 814.0 597.5C830 588 838 578 839.0 567.5C840 557 832 545 819.0 535.0C806 525 783 518 764.0 511.0C745 504 725 501 709.0 496.0C693 491 679 486 671.5 480.0C664 474 663 469 668.0 462.5C673 456 682 450 699.0 444.0C716 438 740 433 764.0 430.0C788 427 812 428 839.0 426.0C866 424 892 425 919.0 420.0C946 415 974 407 994.0 397.5C1014 388 1030 377 1034.0 367.5C1038 358 1029 350 1014.0 342.5C999 335 974 330 949.0 324.0C924 318 895 314 874.0 309.0C853 304 839 301 830.0 296.5C821 292 821 290 823.0 286.0C825 282 830 277 841.5 271.5C853 266 871 262 889.0 257.0C907 252 927 249 944.0 243.5C961 238 972 232 984.0 226.0C996 220 1009 210 1014.0 206.5" stroke="#ffb74a" stroke-width="30"></path>
+				<path class="hero-spark-4" pathLength="100" d="M150.0 725.0C159 720 173 703 199.0 695.0C225 687 260 685 299.0 681.0C338 677 380 674 424.0 670.0C468 666 508 664 549.0 659.0C590 654 624 649 659.0 642.5C694 636 722 630 749.0 622.5C776 615 798 607 814.0 597.5C830 588 838 578 839.0 567.5C840 557 832 545 819.0 535.0C806 525 783 518 764.0 511.0C745 504 725 501 709.0 496.0C693 491 679 486 671.5 480.0C664 474 663 469 668.0 462.5C673 456 682 450 699.0 444.0C716 438 740 433 764.0 430.0C788 427 812 428 839.0 426.0C866 424 892 425 919.0 420.0C946 415 974 407 994.0 397.5C1014 388 1030 377 1034.0 367.5C1038 358 1029 350 1014.0 342.5C999 335 974 330 949.0 324.0C924 318 895 314 874.0 309.0C853 304 839 301 830.0 296.5C821 292 821 290 823.0 286.0C825 282 830 277 841.5 271.5C853 266 871 262 889.0 257.0C907 252 927 249 944.0 243.5C961 238 972 232 984.0 226.0C996 220 1009 210 1014.0 206.5" stroke="#fff" stroke-width="13"></path>
+			</g>
+		</svg>
+		<svg class="absolute overflow-visible pointer-events-none h-auto top-[35%] w-[21%] left-[32.6%]" viewBox="0 0 370 340" aria-hidden="true">
+			<use href="#flower-outline" x="0" y="40" width="270" height="270"></use>
+			<use href="#flower-solid" x="196" y="8" width="150" height="150" transform="rotate(18 271.0 83.0)"></use>
+			<use href="#flower-outline" x="214" y="190" width="150" height="150" transform="rotate(30 289.0 265.0)"></use>
+			<circle cx="352" cy="176" r="6" fill="none" stroke="#ffcf3a" stroke-width="1.6"></circle>
+			<circle cx="352" cy="176" r="2.1" fill="#ffcf3a"></circle>
+			<circle cx="24" cy="30" r="5" fill="none" stroke="#ffcf3a" stroke-width="1.6"></circle>
+			<circle cx="24" cy="30" r="1.8" fill="#ffcf3a"></circle>
+		</svg>
+		<svg class="absolute overflow-visible pointer-events-none h-auto block left-[35%] top-[16%] w-[13%] md:hidden" viewBox="0 0 370 340" aria-hidden="true">
+			<use href="#flower-outline" x="0" y="40" width="270" height="270"></use>
+			<use href="#flower-solid" x="196" y="8" width="150" height="150" transform="rotate(18 271.0 83.0)"></use>
+			<use href="#flower-outline" x="214" y="190" width="150" height="150" transform="rotate(30 289.0 265.0)"></use>
+			<circle cx="352" cy="176" r="6" fill="none" stroke="#ffcf3a" stroke-width="1.6"></circle>
+			<circle cx="352" cy="176" r="2.1" fill="#ffcf3a"></circle>
+			<circle cx="24" cy="30" r="5" fill="none" stroke="#ffcf3a" stroke-width="1.6"></circle>
+			<circle cx="24" cy="30" r="1.8" fill="#ffcf3a"></circle>
+		</svg>
+		<svg class="absolute overflow-visible pointer-events-none h-auto block left-[84.5%] top-[63%] w-[10.5%] md:hidden" viewBox="0 0 370 370" aria-hidden="true">
+			<use href="#flower-outline" x="0" y="0" width="300" height="300" transform="rotate(12 150.0 150.0)"></use>
+			<use href="#flower-solid" x="170" y="150" width="190" height="190" transform="rotate(24 265.0 245.0)"></use>
+			<use href="#flower-solid" x="250" y="40" width="90" height="90"></use>
+		</svg>
+		<img class="hero-cat absolute top-[47.4%] bottom-auto h-auto w-[24.4%] left-[40.4%]" src={mascot.src} alt="Linh vật mèo IQ+ khoác áo choàng vàng đang chạy">
+		<svg class="hero-envelope-1 pointer-events-none overflow-visible h-auto left-[58.5%] top-[86%] w-[3.1%] absolute" viewBox="0 0 110 170" aria-hidden="true">
+			<use href="#envelope-gold"></use>
+		</svg>
+		<svg class="hero-envelope-2 pointer-events-none overflow-visible h-auto left-[92%] top-[57%] w-[3%] absolute lg:left-[87%]" viewBox="0 0 110 170" aria-hidden="true">
+			<use href="#envelope-blue"></use>
+		</svg>
+		<svg class="hero-envelope-3 pointer-events-none overflow-visible h-auto left-[73.5%] top-[36%] w-[2.4%] absolute" viewBox="0 0 110 170" aria-hidden="true">
+			<use href="#envelope-gold"></use>
+		</svg>
+	</div>
+	<svg class="hero-blossom-1 absolute pointer-events-none overflow-visible h-auto left-[46.5%] hidden lg:inline" viewBox="0 0 100 100" aria-hidden="true">
+		<use href="#blossom"></use>
+	</svg>
+	<svg class="hero-blossom-2 absolute pointer-events-none overflow-visible h-auto left-[47%] hidden lg:inline" viewBox="0 0 100 100" aria-hidden="true">
+		<use href="#blossom"></use>
+	</svg>
+	<svg class="hero-blossom-3 absolute pointer-events-none overflow-visible h-auto left-[66%] hidden lg:inline" viewBox="0 0 100 100" aria-hidden="true">
+		<use href="#blossom"></use>
+	</svg>
+	<svg class="hero-flower-6 absolute overflow-visible pointer-events-none h-auto hidden lg:block" viewBox="0 0 260 330" aria-hidden="true">
+		<use href="#flower-outline" x="28" y="33" width="215" height="215" transform="rotate(10 135.5 140.5)"></use>
+		<use href="#flower-solid" x="128" y="-8" width="132" height="132" transform="rotate(16 194.0 58.0)"></use>
+		<use href="#flower-solid" x="44" y="208" width="94" height="94"></use>
+		<use href="#flower-outline" x="130" y="232" width="86" height="86" transform="rotate(24 173.0 275.0)"></use>
+		<circle cx="14" cy="150" r="5" fill="none" stroke="#ffcf3a" stroke-width="1.6"></circle>
+		<circle cx="14" cy="150" r="1.8" fill="#ffcf3a"></circle>
+	</svg>
+	<svg class="hero-blossom-4 absolute pointer-events-none overflow-visible h-auto hidden lg:inline" viewBox="0 0 100 100" aria-hidden="true">
+		<use href="#blossom"></use>
+	</svg>
+	<svg class="hero-blossom-5 absolute pointer-events-none overflow-visible h-auto hidden lg:inline" viewBox="0 0 100 100" aria-hidden="true">
+		<use href="#blossom"></use>
+	</svg>
+	<svg class="hero-blossom-6 absolute pointer-events-none overflow-visible h-auto hidden lg:inline" viewBox="0 0 100 100" aria-hidden="true">
+		<use href="#blossom"></use>
+	</svg>
+	<svg class="hero-blossom-7 absolute pointer-events-none overflow-visible h-auto hidden lg:inline" viewBox="0 0 100 100" aria-hidden="true">
+		<use href="#blossom"></use>
+	</svg>
+	<div class="absolute inset-0 overflow-hidden pointer-events-none hidden md:block" aria-hidden="true">
+		<svg class="hero-petal absolute -top-7.5 h-auto" viewBox="0 0 100 100" style="left:55%;width:21px;animation-duration:10.5s;animation-delay:-5.0s">
+			<use href="#blossom-light"></use>
+		</svg>
+		<svg class="hero-petal absolute -top-7.5 h-auto" viewBox="0 0 100 100" style="left:53%;width:23px;animation-duration:14.7s;animation-delay:-10.4s">
+			<use href="#blossom-light"></use>
+		</svg>
+		<svg class="hero-petal absolute -top-7.5 h-auto" viewBox="0 0 100 100" style="left:96%;width:20px;animation-duration:9.2s;animation-delay:-6.5s">
+			<use href="#blossom-light"></use>
+		</svg>
+		<svg class="hero-petal absolute -top-7.5 h-auto" viewBox="0 0 100 100" style="left:94%;width:15px;animation-duration:12.9s;animation-delay:-12.6s">
+			<use href="#blossom-light"></use>
+		</svg>
+		<svg class="hero-petal absolute -top-7.5 h-auto" viewBox="0 0 100 100" style="left:92%;width:13px;animation-duration:11.2s;animation-delay:-12.2s">
+			<use href="#blossom-light"></use>
+		</svg>
+		<svg class="hero-petal absolute -top-7.5 h-auto" viewBox="0 0 100 100" style="left:90%;width:18px;animation-duration:12.3s;animation-delay:-8.0s">
+			<use href="#blossom-light"></use>
+		</svg>
+		<svg class="hero-petal absolute -top-7.5 h-auto" viewBox="0 0 100 100" style="left:87%;width:12px;animation-duration:13.4s;animation-delay:-5.7s">
+			<use href="#blossom-light"></use>
+		</svg>
+		<svg class="hero-petal absolute -top-7.5 h-auto" viewBox="0 0 100 100" style="left:85%;width:14px;animation-duration:14.5s;animation-delay:-10.7s">
+			<use href="#blossom-light"></use>
+		</svg>
+		<svg class="hero-petal absolute -top-7.5 h-auto" viewBox="0 0 100 100" style="left:83%;width:14px;animation-duration:13.6s;animation-delay:-1.0s">
+			<use href="#blossom-light"></use>
+		</svg>
+	</div>
+	<div class="hero-copy flex-col z-3 relative items-center py-0 px-4 contents md:px-8 lg:absolute lg:items-start lg:py-0 lg:px-0 lg:flex">
+		<div class="hero-brand left-[3.2%] top-[4.6%] z-4 flex items-center static m-0">
+			<a class="hero-brand-link no-underline" href={home} aria-label="Về trang chủ IQ+">
+				<img class="hero-brand-logo block w-auto" src={logo.src} alt="IQ+">
+			</a>
+			<b class="hero-brand-name font-black italic leading-[1.25] tracking-[-.03em] whitespace-nowrap">MEGA LIVE</b>
+			<i class="hero-live grid items-center justify-items-center -ml-1 rounded-[50%] bg-none bg-[#e02424]">
+				<svg class="hero-live-icon w-[17px] md:w-5" width="30" height="21" viewBox="0 0 30 21" fill="#fff" aria-hidden="true">
+					<rect width="20" height="21" rx="5.5"></rect>
+					<path d="M22 8l8-5v15l-8-5z"></path>
+				</svg>
+			</i>
+		</div>
+		<h1 class="hero-title text-center mb-0 mx-0 lg:text-left lg:mb-0 lg:mx-0 lg:relative">
+			<span class="hero-title-text block font-black italic whitespace-nowrap tracking-[-.035em] pb-0 pl-0 leading-[1.15] text-transparent pt-[.24em] mt-[-.24em] pr-[.12em] mr-[-.12em] md:leading-[1.2] lg:leading-[1.14]">SĂN TRI THỨC</span>
+			<b class="hero-title-date block font-black italic whitespace-nowrap mt-[-.03em] mr-0 mb-0 pt-0 pr-[.08em] pb-[.04em] tracking-[-.06em] text-transparent ml-0 pl-[.04em] leading-[.88] md:leading-[.9] lg:ml-[-.03em] lg:pl-0 lg:leading-[.87]">{day}</b>
+		</h1>
+		<p class="hero-date flex mb-0 mx-0 font-bold leading-[1.35] whitespace-nowrap relative z-2 lg:z-auto">
+			<span>{dateLabel}</span>
+			<span class="hero-hours">{hours}</span>
+		</p>
+		<div class="voucher relative grid text-center z-2 text-navy md:text-left lg:z-auto">
+			<div class="voucher-info relative grid grid-cols-[minmax(0px,1fr)_auto] md:block md:grid-cols-none lg:grid lg:grid-cols-1 lg:gap-y-0">
+				<h2 class="voucher-name m-0 not-italic tracking-[.01em] relative pt-[9px] pr-0 pb-2 pl-4 font-bold leading-[1.25] text-white md:static md:pt-0 md:pr-0 md:pb-0 md:pl-0 md:font-extrabold md:text-navy">Voucher học phí <em class="voucher-percent block md:inline">100%</em></h2>
+				<p class="voucher-price font-black italic tracking-[-.05em] relative my-2.5 mx-0 pr-5 pb-0 pl-4.5 leading-[1] text-gold-mid md:static md:my-0 md:pr-0 md:pb-0 md:pl-0 md:text-blue lg:pr-0 lg:pb-0 lg:pl-0 lg:justify-self-start">0đ</p>
+				<p class="voucher-note mb-0 ml-0 leading-[1.35] text-[#3b2a00] font-semibold lg:mb-0 lg:ml-0 lg:leading-[1.3] lg:tracking-[-.012em] lg:whitespace-nowrap max-[389px]:text-balance max-[375px]:tracking-[-.01em]">Tổng trị giá 11+ khóa học, áp dụng cho mọi khóa</p>
+				{voucher && <button class="voucher-code flex items-center justify-between font-semibold whitespace-nowrap gap-[5px] cursor-pointer w-full rounded-[14px] bg-none bg-[#fffbea] text-navy py-0 md:gap-2.5 md:rounded-[15px] lg:gap-[3px] lg:rounded-[calc(13*var(--q))] lg:py-0" type="button" data-copy={voucher}>
+					<span class="contents">Mã</span>
+					<b class="voucher-code-value font-extrabold tracking-[-.01em] text-blue md:tracking-normal">{voucher}</b>
+					<em class="voucher-code-copy flex items-center not-italic font-bold rounded-[10px] bg-none text-gold-light py-0 md:rounded-[11px] lg:rounded-[calc(10*var(--q))] lg:py-0" data-copy-label>Sao chép mã</em>
+				</button>}
+			</div>
+			<div class="voucher-action relative grid items-center h-15.5 py-0 md:h-auto lg:py-0">
+				<a class="voucher-button no-underline flex items-center justify-center py-0 relative overflow-hidden w-full font-extrabold whitespace-nowrap rounded-[15px] text-white md:rounded-[17px] lg:py-0 lg:rounded-[calc(15*var(--q))]" href="#khoa-hoc">Chọn khóa ngay</a>
+			</div>
+		</div>
+		<div class="countdown font-bold leading-[1.45] whitespace-nowrap text-[#ffd655] text-[17px] w-full block relative z-2 md:text-[18px] md:w-auto md:flex md:items-center lg:z-auto">
+			<h2 class="countdown-label m-0 font-black italic tracking-[-.03em] leading-[1.2] text-white whitespace-nowrap" data-countdown-label>Bắt đầu sau</h2>
+			<div class="countdown-grid flex w-auto mt-[1px] md:w-auto md:mt-0" role="timer" aria-label={`Thời gian còn lại đến ${dateLabel}`}>
+				<div class="countdown-unit text-center w-auto p-0 rounded-[0] bg-transparent">
+					<b class="countdown-number block font-black italic leading-[1] tracking-[-.05em] text-transparent py-0 pr-[.08em] pl-0" data-clock="days">00</b>
+					<p class="countdown-name font-bold text-white mt-0 mb-0 mx-0 md:mt-0.5">Ngày</p>
+				</div>
+				<div class="countdown-unit text-center w-auto p-0 rounded-[0] bg-transparent">
+					<b class="countdown-number block font-black italic leading-[1] tracking-[-.05em] text-transparent py-0 pr-[.08em] pl-0" data-clock="hours">00</b>
+					<p class="countdown-name font-bold text-white mt-0 mb-0 mx-0 md:mt-0.5">Giờ</p>
+				</div>
+				<div class="countdown-unit text-center w-auto p-0 rounded-[0] bg-transparent">
+					<b class="countdown-number block font-black italic leading-[1] tracking-[-.05em] text-transparent py-0 pr-[.08em] pl-0" data-clock="minutes">00</b>
+					<p class="countdown-name font-bold text-white mt-0 mb-0 mx-0 md:mt-0.5">Phút</p>
+				</div>
+				<div class="countdown-unit text-center w-auto p-0 rounded-[0] bg-transparent">
+					<b class="countdown-number block font-black italic leading-[1] tracking-[-.05em] text-transparent py-0 pr-[.08em] pl-0" data-clock="seconds">00</b>
+					<p class="countdown-name font-bold text-white mt-0 mb-0 mx-0 md:mt-0.5">Giây</p>
+				</div>
+			</div>
+		</div>
+	</div>
+</header>
